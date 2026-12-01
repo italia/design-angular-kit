@@ -31,7 +31,7 @@ describe('ItInputComponent - error delegation (#572)', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       ...tb_base,
-      imports: [...(tb_base.imports || []), ItInputErrorsHostComponent],
+      imports: [ItInputErrorsHostComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ItInputErrorsHostComponent);
@@ -55,7 +55,7 @@ describe('ItInputComponent - error delegation (#572)', () => {
     host.form.controls.email.setValue('');
     fixture.detectChanges();
 
-    expect(component.hasError('required')).toBeTrue();
+    expect(component.hasError('required')).toBe(true);
   });
 
   it('should report the email error without reporting a required error', () => {
@@ -63,15 +63,15 @@ describe('ItInputComponent - error delegation (#572)', () => {
     host.form.controls.email.setValue('not-an-email');
     fixture.detectChanges();
 
-    expect(component.hasError('email')).toBeTrue();
-    expect(component.hasError('required')).toBeFalse();
+    expect(component.hasError('email')).toBe(true);
+    expect(component.hasError('required')).toBe(false);
   });
 
   it('should return error details from the parent control', () => {
     const details = { reason: 'Email address is already registered' };
     host.form.controls.email.setErrors({ duplicate: details });
 
-    expect(component.hasError('duplicate')).toBeTrue();
+    expect(component.hasError('duplicate')).toBe(true);
     expect(component.getError('duplicate')).toEqual(details);
   });
 
@@ -80,19 +80,23 @@ describe('ItInputComponent - error delegation (#572)', () => {
     host.form.controls.email.setValue('user@example.com');
     fixture.detectChanges();
 
-    expect(component.hasError('required')).toBeFalse();
-    expect(component.hasError('email')).toBeFalse();
+    expect(component.hasError('required')).toBe(false);
+    expect(component.hasError('email')).toBe(false);
     expect(component.getError('email')).toBeNull();
   });
 
   it('should not call the error helper methods on the NgControl wrapper', () => {
-    const hasError = spyOn(ngControl, 'hasError').and.throwError('NgControl.hasError must not be called');
-    const getError = spyOn(ngControl, 'getError').and.throwError('NgControl.getError must not be called');
+    const hasError = vi.spyOn(ngControl, 'hasError').mockImplementation(() => {
+      throw new Error('NgControl.hasError must not be called');
+    });
+    const getError = vi.spyOn(ngControl, 'getError').mockImplementation(() => {
+      throw new Error('NgControl.getError must not be called');
+    });
     host.form.controls.email.markAsTouched();
 
     expect(() => fixture.detectChanges()).not.toThrow();
-    expect(component.hasError('required')).toBeTrue();
-    expect(component.getError('required')).toBeTrue();
+    expect(component.hasError('required')).toBe(true);
+    expect(component.getError('required')).toBe(true);
     expect(hasError).not.toHaveBeenCalled();
     expect(getError).not.toHaveBeenCalled();
   });
