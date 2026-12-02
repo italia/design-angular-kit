@@ -14,12 +14,12 @@ import { ItNavBarItemComponent } from '../navbar/navbar-item/navbar-item.compone
   template: `
     <it-header [sticky]="false">
       <ng-container navItems>
-        <it-navbar-item>
+        <li itNavbarItem>
           <a class="nav-link" routerLink="/home" routerLinkActive="active" data-testid="nav-home"> Home</a>
-        </it-navbar-item>
-        <it-navbar-item>
+        </li>
+        <li itNavbarItem>
           <a class="nav-link" routerLink="/about" routerLinkActive="active" data-testid="nav-about"> About</a>
-        </it-navbar-item>
+        </li>
       </ng-container>
     </it-header>
   `,

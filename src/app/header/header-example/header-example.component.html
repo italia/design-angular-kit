@@ -45,19 +45,19 @@
       </ul>
     </div>
     <ng-container navItems>
-      <it-navbar-item
-        ><a class="nav-link active" href="#" aria-current="page"><span>Link 1 (attivo)</span></a></it-navbar-item
-      >
-      <it-navbar-item
-        ><a class="nav-link disabled" href="#" aria-disabled="true"><span>Link 2 (disabilitato)</span></a></it-navbar-item
-      >
-      <it-navbar-item
-        ><a class="nav-link" href="#"><span>Link 3</span></a></it-navbar-item
-      >
-      <it-navbar-item
-        ><a class="nav-link" href="#"><span>Link 4</span></a></it-navbar-item
-      >
-      <it-navbar-item>
+      <li itNavbarItem>
+        <a class="nav-link active" href="#" aria-current="page"><span>Link 1 (attivo)</span></a>
+      </li>
+      <li itNavbarItem>
+        <a class="nav-link disabled" href="#" aria-disabled="true"><span>Link 2 (disabilitato)</span></a>
+      </li>
+      <li itNavbarItem>
+        <a class="nav-link" href="#"><span>Link 3</span></a>
+      </li>
+      <li itNavbarItem>
+        <a class="nav-link" href="#"><span>Link 4</span></a>
+      </li>
+      <li itNavbarItem>
         <it-dropdown mode="nav">
           <span button>Menu dropdown</span>
           <ng-container list>
@@ -65,8 +65,8 @@
             <it-dropdown-item>Link lista 2</it-dropdown-item>
           </ng-container>
         </it-dropdown>
-      </it-navbar-item>
-      <it-navbar-item>
+      </li>
+      <li itNavbarItem>
         <it-dropdown mode="nav" [megamenu]="true">
           <span button>Megamenu</span>
           <ng-container list>
@@ -125,7 +125,7 @@
             </it-megamenu>
           </ng-container>
         </it-dropdown>
-      </it-navbar-item>
+      </li>
     </ng-container>
   </it-header>
   <div class="row">
