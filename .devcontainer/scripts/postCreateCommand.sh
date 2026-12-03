@@ -14,4 +14,8 @@ echo "Installing deps"
 npm i
 echo "Installing deps: done"
 
+echo "Installing Playwright browser (chromium) for e2e tests"
+npx playwright install --with-deps chromium
+echo "Installing Playwright browser: done"
+
 echo "lifecycle hook: postCreateCommand => done"
