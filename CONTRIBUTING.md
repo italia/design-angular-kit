@@ -73,6 +73,17 @@ I test di unità sono basati su [Vitest](https://vitest.dev/) (con ambiente `jsd
 - I file `*.spec.ts` usano le API di Vitest (`vi.spyOn`, `vi.fn`, ...) al posto di `jasmine.*`
 - Il setup comune (polyfill `jsdom` per SVG e `matchMedia`) si trova in `projects/design-angular-kit/src/test-setup.ts`
 
+#### Test end-to-end
+
+I test end-to-end sono basati su [Playwright](https://playwright.dev/) e vengono eseguiti con `ng e2e` tramite il builder `playwright-ng-schematics`, che avvia automaticamente l'applicazione di documentazione. Vengono eseguiti solo su Chromium.
+
+- `npx playwright install chromium` installa il browser (una tantum; nel devcontainer è già installato)
+- `npm run e2e` compila la documentazione ed esegue tutti i test e2e; `npm run e2e -- --ui` apre la UI mode di Playwright
+- I test si trovano in `e2e/<componente>/<componente>.spec.ts` e verificano le pagine di esempio dell'applicazione di documentazione
+- Usare locator accessibili (`getByRole`, `getByLabel`, `getByText`) limitati all'esempio (`.bd-example`) e asserzioni web-first (`await expect(locator)...`); evitare gli `id` autogenerati dai componenti e le attese manuali
+- Checkbox, radio e toggle di Bootstrap Italia vanno usati tramite la label: utilizzare gli helper in `e2e/utils/form-controls.ts`
+- Per creare un nuovo test: `ng g playwright-ng-schematics:e2e <nome>`
+
 #### Strumenti utili 
 
 Di seguito gli strumenti che possono essere usati per aiutare i contributor e ottenere messaggi di commit validi:
