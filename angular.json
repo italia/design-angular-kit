@@ -133,7 +133,21 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "playwright-ng-schematics:playwright",
+          "options": {
+            "devServerTarget": "design-angular-kit-bundle:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "design-angular-kit-bundle:serve:production"
+            }
           }
         }
       }
@@ -199,7 +213,10 @@
   },
   "cli": {
     "analytics": false,
-    "schematicCollections": ["@angular-eslint/schematics"]
+    "schematicCollections": [
+      "@angular-eslint/schematics",
+      "playwright-ng-schematics"
+    ]
   },
   "schematics": {
     "@schematics/angular:component": {

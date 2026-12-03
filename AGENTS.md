@@ -33,6 +33,9 @@ npm run test
 # Run schematics tests separately (these still use Jasmine + ts-node)
 npm run schematics:test
 
+# Run e2e tests (Playwright via `ng e2e`; starts the docs app). First time: npx playwright install chromium
+npm run e2e
+
 # Lint
 npm run lint
 npm run lint:fix       # auto-fix ESLint issues
@@ -103,6 +106,8 @@ Library and app unit tests run on Vitest through the `@angular/build:unit-test` 
 import { tb_base } from '../../../../test';
 await TestBed.configureTestingModule(tb_base).compileComponents();
 ```
+
+End-to-end tests live in `e2e/<component>/<component>.spec.ts` and run with Playwright (Chromium only) through `ng e2e` (builder `playwright-ng-schematics:playwright`, config in `playwright.config.ts`) against the documentation app. Use role/label locators scoped to the example (`.bd-example`), never component auto-generated ids; interact with Bootstrap Italia checkbox/radio/toggle through their label using `e2e/utils/form-controls.ts`, and center overlay triggers with `e2e/utils/viewport.ts` before asserting tooltip/popover placement.
 
 ## Commit conventions
 

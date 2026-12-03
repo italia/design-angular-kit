@@ -14,6 +14,7 @@
     "ghcr.io/devcontainers/features/node",
     "ghcr.io/devcontainers-extra/features/angular-cli"
   ],
+  "forwardPorts": [4200],
   "postCreateCommand": "sh .devcontainer/scripts/postCreateCommand.sh",
   "postStartCommand": "sh .devcontainer/scripts/postStartCommand.sh \"${containerWorkspaceFolder}\"",
   "customizations": {
@@ -22,6 +23,7 @@
         "angular.ng-template",
         "cyrilletuzi.angular-schematics",
         "esbenp.prettier-vscode",
+        "ms-playwright.playwright",
         "dbaeumer.vscode-eslint",
         "github.vscode-github-actions",
         "github.vscode-pull-request-github",

@@ -397,6 +397,15 @@ npm run start
 npm run test
 ```
 
+- To perform end-to-end tests (based on [Playwright](https://playwright.dev/), via `ng e2e` and the `playwright-ng-schematics` builder), install the Chromium browser once and run the command, which automatically starts the documentation app
+
+```bash
+npx playwright install chromium
+npm run e2e
+# interactive mode (UI mode)
+npm run e2e -- --ui
+```
+
 ### Setting up the local environment with Devcontainer
 
 The minimum requirements of your local environment for working with Devcontainers must be:
@@ -431,6 +440,15 @@ npm run start
 
 ```bash
 npm run test
+```
+
+- To perform end-to-end tests (based on [Playwright](https://playwright.dev/), via `ng e2e` and the `playwright-ng-schematics` builder), install the Chromium browser once and run the command, which automatically starts the documentation app
+
+```bash
+npx playwright install chromium
+npm run e2e
+# interactive mode (UI mode)
+npm run e2e -- --ui
 ```
 
 ## Useful links
