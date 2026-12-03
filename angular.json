@@ -140,17 +140,10 @@
               "src/**/*.html"
             ]
           }
-        }
-      }
-    },
-    "design-angular-kit-bundle-e2e": {
-      "root": "e2e/",
-      "projectType": "application",
-      "architect": {
+        },
         "e2e": {
-          "builder": "@angular-devkit/build-angular:protractor",
+          "builder": "playwright-ng-schematics:playwright",
           "options": {
-            "protractorConfig": "e2e/protractor.conf.js",
             "devServerTarget": "design-angular-kit-bundle:serve"
           },
           "configurations": {
@@ -216,7 +209,8 @@
   "cli": {
     "analytics": false,
     "schematicCollections": [
-      "@angular-eslint/schematics"
+      "@angular-eslint/schematics",
+      "playwright-ng-schematics"
     ]
   },
   "schematics": {

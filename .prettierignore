@@ -45,3 +45,9 @@ Thumbs.db
 # Generated files
 /**/*-examples.component.html
 /src/assets/documentation.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

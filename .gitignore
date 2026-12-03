@@ -48,3 +48,9 @@ Thumbs.db
 # Nx
 .nx
 .proof/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
