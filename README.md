@@ -67,8 +67,6 @@ Scegli la versione corrispondente alla tua versione Angular:
 | ------- | ------------------ | ------ | ---------------------------------------------------------------------------------- |
 | 22+     | v22.0.0 +          | main   | [link](https://italia.github.io/design-angular-kit/design-angular-kit#)            |
 | 21+     | v21.0.0 +          | v21   | [link](https://design-angular-kit-git-v21-dip-trasformazione-digitale.vercel.app/            |
-| 20+     | v20.0.0 +          | v20   | [link](https://design-angular-kit-git-v20-dip-trasformazione-digitale.vercel.app/)            |
-| 19+     | v19.0.0 +          | v19    | [link](https://design-angular-kit-git-v19-dip-trasformazione-digitale.vercel.app/) |
 
 ⚠️ Le versioni precendenti non sono più manutenute.
 
