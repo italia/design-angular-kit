@@ -4,6 +4,9 @@
   "author": "Presidenza del Consiglio dei Ministri",
   "version": "21.3.1",
   "license": "BSD-3-Clause",
+  "engines": {
+    "node": ">=24.15.0"
+  },
   "scripts": {
     "ng": "ng",
     "start": "npm run compodoc-compile && concurrently \"npm run nunjucks-compile -- -w --path .\" \"ng serve\"",
@@ -110,7 +113,7 @@
     "@playwright/test": "^1.65.2",
     "@types/bootstrap": "^5.2.10",
     "@types/jasmine": "~5.1.7",
-    "@types/node": "^22.13.5",
+    "@types/node": "^24.19.4",
     "@typescript-eslint/eslint-plugin": "^8.49.0",
     "@typescript-eslint/parser": "^8.49.0",
     "browserslist-config-design-italia": "^1.1.0",
