@@ -10,6 +10,7 @@
     "CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}",
     "GH_TOKEN": "${localEnv:GH_TOKEN}"
   },
+  "forwardPorts": [4200],
   "postCreateCommand": "sh .devcontainer/scripts/postCreateCommand.sh",
   "postStartCommand": "sh .devcontainer/scripts/postStartCommand.sh \"${containerWorkspaceFolder}\"",
   "customizations": {
@@ -18,6 +19,7 @@
         "angular.ng-template",
         "cyrilletuzi.angular-schematics",
         "esbenp.prettier-vscode",
+        "ms-playwright.playwright",
         "dbaeumer.vscode-eslint",
         "github.vscode-github-actions",
         "github.vscode-pull-request-github",
