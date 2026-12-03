@@ -1,3 +1,8 @@
+## <small>21.3.1 (2026-12-01)</small>
+
+* fix(abstract-form): delegate errors management to ngcontrol ([83c2f9b](https://github.com/italia/design-angular-kit/commit/83c2f9b))
+
+
 # [21.3.0](https://github.com/italia/design-angular-kit/compare/v21.2.0...v21.3.0) (2026-11-18)
 
 

@@ -53,7 +53,7 @@
   </div>
   <ng-container navItems>
     @for (item of tableOfContent; track item.label) {
-      <it-navbar-item class="d-md-none">
+      <li itNavbarItem class="d-md-none">
         <it-dropdown mode="nav">
           <span button>{{ item.label }}</span>
           <ng-container list>
@@ -64,7 +64,7 @@
             }
           </ng-container>
         </it-dropdown>
-      </it-navbar-item>
+      </li>
     }
   </ng-container>
 </it-header>

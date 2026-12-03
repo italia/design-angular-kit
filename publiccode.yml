@@ -2,8 +2,8 @@ publiccodeYmlVersion: 0.5.0
 name: Design Angular Kit
 applicationSuite: Design system Italia
 url: https://github.com/italia/design-angular-kit
-softwareVersion: v21.3.0
-releaseDate: '2026-11-18'
+softwareVersion: v21.3.1
+releaseDate: '2026-12-01'
 platforms:
   - web
 categories:

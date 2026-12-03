@@ -1,3 +1,11 @@
-<li class="nav-item">
+@if (isHostElement) {
+  <ng-container *ngTemplateOutlet="content"></ng-container>
+} @else {
+  <li class="nav-item">
+    <ng-container *ngTemplateOutlet="content"></ng-container>
+  </li>
+}
+
+<ng-template #content>
   <ng-content></ng-content>
-</li>
+</ng-template>
