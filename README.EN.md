@@ -66,7 +66,7 @@ Choose the version corresponding to your Angular version:
 | Angular | Design Angular kit | Branch | Documentation                                                                     |
 | ------- | ------------------ | ------ | ---------------------------------------------------------------------------------- |
 | 22+     | v22.0.0 +          | main   | [link](https://italia.github.io/design-angular-kit/design-angular-kit#)            |
-| 21+     | v21.0.0 +          | v21   | [link](https://design-angular-kit-git-v21-dip-trasformazione-digitale.vercel.app/            |
+| 21+     | v21.0.0 +          | v21   | [link](https://design-angular-kit-git-v21-dip-trasformazione-digitale.vercel.app/)            |
 
 
 ⚠️ Previous versions are no more maintained.
