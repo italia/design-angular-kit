@@ -63,11 +63,11 @@ npm install design-angular-kit --save
 
 Choose the version corresponding to your Angular version:
 
-| Angular | Design Angular kit | Branch | Documentation                                                                      |
+| Angular | Design Angular kit | Branch | Documentation                                                                     |
 | ------- | ------------------ | ------ | ---------------------------------------------------------------------------------- |
-| 21+     | v21.0.0 +          | main   | [link](https://italia.github.io/design-angular-kit/design-angular-kit#)            |
-| 20+     | v20.0.0 +          | v20    | [link](https://design-angular-kit-git-v20-dip-trasformazione-digitale.vercel.app/) |
-| 19+     | v19.0.0 +          | v19    | [link](https://design-angular-kit-git-v19-dip-trasformazione-digitale.vercel.app/) |
+| 22+     | v22.0.0 +          | main   | [link](https://italia.github.io/design-angular-kit/design-angular-kit#)            |
+| 21+     | v21.0.0 +          | v21   | [link](https://design-angular-kit-git-v21-dip-trasformazione-digitale.vercel.app/)            |
+
 
 ⚠️ Previous versions are no more maintained.
 

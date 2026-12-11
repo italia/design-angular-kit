@@ -1,6 +1,16 @@
-## <small>21.3.1 (2026-12-01)</small>
+## 22.0.0 (2026-12-10)
 
-* fix(abstract-form): delegate errors management to ngcontrol ([83c2f9b](https://github.com/italia/design-angular-kit/commit/83c2f9b))
+### Features
+
+* feat: angular 22 ([3d9b234](https://github.com/italia/design-angular-kit/commit/3d9b234))
+* test(e2e): migrate e2e tests from protractor to playwright ([afd38a5](https://github.com/italia/design-angular-kit/commit/afd38a5)), closes [#824](https://github.com/italia/design-angular-kit/issues/824)
+
+
+### Bug Fixes
+
+* fix(navbar): add li[itNavbarItem] selector for accessible list structure ([570d3ed](https://github.com/italia/design-angular-kit/commit/570d3ed)), closes [#787](https://github.com/italia/design-angular-kit/issues/787)
+
+
 
 
 # [21.3.0](https://github.com/italia/design-angular-kit/compare/v21.2.0...v21.3.0) (2026-11-18)
