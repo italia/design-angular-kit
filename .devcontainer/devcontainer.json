@@ -42,7 +42,7 @@
   },
   "features": {
     "ghcr.io/devcontainers/features/node:2": {
-      "version": "24.22.3"
+      "version": "26.15.0"
     },
     "ghcr.io/devcontainers-extra/features/angular-cli:2": {
       "version": "22"

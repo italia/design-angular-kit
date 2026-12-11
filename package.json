@@ -5,7 +5,7 @@
   "version": "22.0.0",
   "license": "BSD-3-Clause",
   "engines": {
-    "node": ">=24.15.0"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "ng": "ng",
@@ -114,7 +114,7 @@
     "@playwright/test": "^1.65.2",
     "@types/bootstrap": "^5.2.10",
     "@types/jasmine": "~5.1.7",
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.12",
     "@typescript-eslint/eslint-plugin": "^8.71.1",
     "@typescript-eslint/parser": "^8.71.1",
     "angular-eslint": "^22.8.0",
