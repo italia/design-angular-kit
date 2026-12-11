@@ -4,6 +4,9 @@
   "author": "Presidenza del Consiglio dei Ministri",
   "version": "22.0.0",
   "license": "BSD-3-Clause",
+  "engines": {
+    "node": ">=24.15.0"
+  },
   "scripts": {
     "ng": "ng",
     "start": "npm run compodoc-compile && concurrently \"npm run nunjucks-compile -- -w --path .\" \"ng serve\"",
@@ -111,7 +114,7 @@
     "@playwright/test": "^1.65.2",
     "@types/bootstrap": "^5.2.10",
     "@types/jasmine": "~5.1.7",
-    "@types/node": "^22.13.5",
+    "@types/node": "^24.19.4",
     "@typescript-eslint/eslint-plugin": "^8.71.1",
     "@typescript-eslint/parser": "^8.71.1",
     "angular-eslint": "^22.8.0",
@@ -148,5 +151,12 @@
   "overrides": {
     "rxjs": "^7.8.2",
     "shell-quote": "^1.12.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "core-js@3.51.0": true,
+    "esbuild@0.28.2": true,
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true
   }
 }
