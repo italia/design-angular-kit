@@ -130,9 +130,11 @@ export class ItUploadDragDropComponent extends ItAbstractComponent implements Af
     this.reset();
     this.isLoading = true;
 
-    const splitName = file.name.split('.');
-    this.filename = splitName[0];
-    this.extension = splitName[1]?.toUpperCase();
+    // A leading dot (example '.env') is part of the name, not the start of the extension
+    const extensionIndex = file.name.lastIndexOf('.');
+    const hasExtension = extensionIndex > 0;
+    this.filename = hasExtension ? file.name.slice(0, extensionIndex) : file.name;
+    this.extension = hasExtension ? file.name.slice(extensionIndex + 1).toUpperCase() : undefined;
     this.fileSize = ItFileUtils.getFileSizeString(file);
     this.uploadedFile = file;
 
