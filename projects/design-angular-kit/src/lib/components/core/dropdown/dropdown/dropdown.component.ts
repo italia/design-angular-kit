@@ -13,7 +13,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ItAbstractComponent } from '../../../../abstracts/abstract.component';
-import { ButtonColor, DropdownDirection } from '../../../../interfaces/core';
+import { ButtonColor, DropdownDirection, DropdownMode } from '../../../../interfaces/core';
 import { ItDropdownItemComponent } from '../dropdown-item/dropdown-item.component';
 import { Dropdown } from 'bootstrap-italia';
 import { ItIconComponent } from '../../../utils/icon/icon.component';
@@ -47,7 +47,7 @@ export class ItDropdownComponent extends ItAbstractComponent implements AfterVie
    *
    * @default 'button'
    */
-  @Input() mode: 'button' | 'link' | 'nav' = 'button';
+  @Input() mode: DropdownMode = 'button';
 
   /**
    * Button color

@@ -6,6 +6,7 @@ import { ItLinkComponent } from '../../link/link.component';
 
 import { NgTemplateOutlet } from '@angular/common';
 import { inputToBoolean } from '../../../../utils/coercion';
+import { DropdownMode } from '../../../../interfaces/core';
 
 @Component({
   selector: 'it-dropdown-item, li[itDropdownItem]',
@@ -61,7 +62,7 @@ export class ItDropdownItemComponent extends ItLinkComponent implements OnInit {
    *
    * @default 'button'
    */
-  @Input() mode?: 'button' | 'link' | 'nav' = 'button';
+  @Input() mode?: DropdownMode = 'button';
 
   /**
    * Change icon color if menu is dark

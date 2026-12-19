@@ -4,6 +4,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { map, Observable, startWith } from 'rxjs';
 import { AvailableLanguage } from '../../../interfaces/utils';
 import { ItDropdownModule } from '../../core/dropdown/dropdown.module';
+import { DropdownMode } from '../../../interfaces/core';
 
 @Component({
   selector: 'it-language-switcher',
@@ -23,7 +24,7 @@ export class ItLanguageSwitcherComponent implements OnInit {
   /**
    * Dropdown mode
    */
-  @Input() mode: 'button' | 'link' | 'nav' = 'link';
+  @Input() mode: DropdownMode = 'link';
 
   protected currentLang$!: Observable<AvailableLanguage | undefined>;
 
