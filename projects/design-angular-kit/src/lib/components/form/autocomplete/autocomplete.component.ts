@@ -14,7 +14,7 @@ type functionSource = (query: string, populateResults: (results: string[]) => vo
 })
 export class ItAutocompleteComponent extends ItAbstractFormComponent<string | null | undefined> {
   /**
-   * Autocomplete elements.
+   * Autocomplete elements. If it changes, the new value is used from the next search.
    * @default []
    */
   @Input() source: string[] | functionSource = [];
@@ -129,6 +129,19 @@ export class ItAutocompleteComponent extends ItAbstractFormComponent<string | nu
     }, 500);
   }
 
+  /**
+   * Reads `source` at every search, because the plugin keeps the one it receives at creation.
+   * Arrays are filtered as the plugin does.
+   */
+  private _search(query: string, populateResults: (results: string[]) => void) {
+    if (typeof this.source === 'function') {
+      this.source(query, populateResults);
+    } else {
+      const text = query.toLowerCase();
+      populateResults((this.source ?? []).filter(item => item.toLowerCase().includes(text)));
+    }
+  }
+
   private _setAndCheck(value: string) {
     this.value = value == '' ? undefined : value;
     if (this.control.touched) {
@@ -172,7 +185,7 @@ export class ItAutocompleteComponent extends ItAbstractFormComponent<string | nu
       this.selectAutocomplete = new SelectAutocomplete(element, {
         id: this.id,
         name: this.name || this.id,
-        source: this.source,
+        source: (query: string, populateResults: (results: string[]) => void) => this._search(query, populateResults),
         required: this.required,
         minLength: this.minLength,
         defaultValue: this.defaultValue,
