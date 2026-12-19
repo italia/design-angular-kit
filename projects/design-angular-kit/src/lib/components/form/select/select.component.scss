@@ -1,3 +1,4 @@
-.select-wrapper {
+// :where() keeps the specificity low, so that a utility class or a rule of the application can override the margin
+:where(.select-wrapper) {
   margin-bottom: 1.7rem;
 }
