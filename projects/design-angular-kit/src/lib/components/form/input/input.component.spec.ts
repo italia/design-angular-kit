@@ -37,6 +37,13 @@ describe('ItInputComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should render the label without surrounding whitespace', () => {
+    fixture.componentRef.setInput('label', 'Nome');
+    fixture.detectChanges();
+    const labelEl = (fixture.nativeElement as HTMLElement).querySelector('label');
+    expect(labelEl?.textContent).toBe('Nome');
+  });
+
   it('should NOT render aria-describedby when description is not provided', () => {
     component.description = undefined;
     fixture.detectChanges();
