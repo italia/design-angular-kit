@@ -3,8 +3,7 @@ import { ItAbstractFormComponent } from '../../../abstracts/abstract-form.compon
 import { AsyncPipe } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SelectAutocomplete } from 'bootstrap-italia';
-
-type functionSource = (query: string, populateResults: (results: string[]) => void) => void;
+import { AutocompleteSourceFunction } from '../../../interfaces/form';
 
 @Component({
   selector: 'it-autocomplete',
@@ -17,7 +16,7 @@ export class ItAutocompleteComponent extends ItAbstractFormComponent<string | nu
    * Autocomplete elements.
    * @default []
    */
-  @Input() source: string[] | functionSource = [];
+  @Input() source: string[] | AutocompleteSourceFunction = [];
 
   /**
    * Autocomplete if required.

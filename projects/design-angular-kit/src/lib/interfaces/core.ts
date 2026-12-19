@@ -44,6 +44,9 @@ export type TableResponsive = 'responsive' | 'responsive-sm' | 'responsive-md' |
 export type VerticalAlignment = 'align-baseline' | 'align-top' | 'align-middle' | 'align-bottom' | 'align-text-bottom' | 'align-text-top';
 
 export type DropdownDirection = 'dropup' | 'dropend' | 'dropstart';
+export type DropdownMode = 'button' | 'link' | 'nav';
+
+export type ModalSize = 'sm' | 'lg' | 'xl';
 
 export type CarouselType = 'default' | 'three-cols' | 'three-cols-arrow-visible';
 
