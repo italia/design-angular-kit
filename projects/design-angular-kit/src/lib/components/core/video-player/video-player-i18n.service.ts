@@ -22,9 +22,7 @@ export class VideoPlayerI18nService {
           },
         })
       )
-      .subscribe(x => {
-        console.log('onLangChange', x);
-      });
+      .subscribe();
   }
 
   getLanguage() {
