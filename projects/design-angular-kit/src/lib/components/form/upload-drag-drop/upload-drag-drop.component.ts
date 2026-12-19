@@ -28,9 +28,9 @@ import { ItButtonDirective } from '../../core/button/button.directive';
 })
 export class ItUploadDragDropComponent extends ItAbstractComponent implements AfterViewInit {
   /**
-   * The accepted file type to upload <br>
-   * Possible values: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types">MIME Types</a> separated by comma
-   * @example application/pdf,image/png
+   * The accepted file types to upload: MIME types, wildcards and file extensions separated by comma <br>
+   * Possible values: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types">MIME Types</a>, `image/*`, `.pdf`
+   * @example application/pdf,image/*,.docx
    * @default *
    */
   @Input() accept: string = '*';
@@ -123,16 +123,18 @@ export class ItUploadDragDropComponent extends ItAbstractComponent implements Af
    * @param file
    */
   public start(file: File): void {
-    if (this.accept !== '*' && !this.accept.includes(file.type)) {
+    if (!ItFileUtils.isFileAccepted(file, this.accept)) {
       return;
     }
 
     this.reset();
     this.isLoading = true;
 
-    const splitName = file.name.split('.');
-    this.filename = splitName[0];
-    this.extension = splitName[1]?.toUpperCase();
+    // A leading dot (example '.env') is part of the name, not the start of the extension
+    const extensionIndex = file.name.lastIndexOf('.');
+    const hasExtension = extensionIndex > 0;
+    this.filename = hasExtension ? file.name.slice(0, extensionIndex) : file.name;
+    this.extension = hasExtension ? file.name.slice(extensionIndex + 1).toUpperCase() : undefined;
     this.fileSize = ItFileUtils.getFileSizeString(file);
     this.uploadedFile = file;
 
