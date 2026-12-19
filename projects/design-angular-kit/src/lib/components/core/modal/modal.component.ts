@@ -4,6 +4,7 @@ import { Modal } from 'bootstrap-italia';
 import { TranslateModule } from '@ngx-translate/core';
 import { Modal as BSModal } from 'bootstrap';
 import { inputToBoolean } from '../../../utils/coercion';
+import { ModalSize } from '../../../interfaces/core';
 
 /**
  * Modal windows
@@ -67,7 +68,7 @@ export class ItModalComponent extends ItAbstractComponent implements AfterViewIn
    * The modal size
    * @default undefined
    */
-  @Input() size: 'sm' | 'lg' | 'xl' | undefined;
+  @Input() size: ModalSize | undefined;
 
   /**
    * Includes a modal-backdrop element. Alternatively, specify static for a backdrop which doesn’t close the modal when clicked.

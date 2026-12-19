@@ -46,6 +46,8 @@ export type VerticalAlignment = 'align-baseline' | 'align-top' | 'align-middle' 
 export type DropdownDirection = 'dropup' | 'dropend' | 'dropstart';
 export type DropdownMode = 'button' | 'link' | 'nav';
 
+export type ModalSize = 'sm' | 'lg' | 'xl';
+
 export type CarouselType = 'default' | 'three-cols' | 'three-cols-arrow-visible';
 
 export type TimelinePINType = 'default' | 'evidence' | 'now';
