@@ -9,9 +9,13 @@
   @if (availableLanguages) {
     <ng-container list>
       @for (lang of availableLanguages; track lang.code) {
-        <it-dropdown-item
-          (click)="changeLanguage(lang.code)"
-          (keydown)="changeLanguage(lang.code)"
+        <!-- The focusable element is the link rendered inside the item: its keyboard activation fires the click event -->
+        <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+        <li
+          itDropdownItem
+          href="#"
+          externalLink="true"
+          (click)="changeLanguage(lang.code); $event.preventDefault()"
           [active]="lang.code === (currentLang$ | async)?.code">
           {{ lang.label }}
           @if (lang.code === (currentLang$ | async)?.code) {
@@ -19,7 +23,7 @@
               {{ 'it.utils.selected' | translate }}
             </span>
           }
-        </it-dropdown-item>
+        </li>
       }
     </ng-container>
   }
