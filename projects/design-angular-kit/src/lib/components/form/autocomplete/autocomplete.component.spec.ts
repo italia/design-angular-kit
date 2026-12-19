@@ -1,7 +1,18 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 import { ItAutocompleteComponent } from './autocomplete.component';
 import { tb_base } from '../../../../test';
+
+@Component({
+  template: `<it-autocomplete [formControl]="control"></it-autocomplete>`,
+  imports: [ItAutocompleteComponent, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class AutocompleteHostComponent {
+  readonly control = new FormControl({ value: '', disabled: true });
+}
 
 describe('ItAutocompleteComponent', () => {
   let component: ItAutocompleteComponent;
@@ -61,5 +72,29 @@ describe('ItAutocompleteComponent', () => {
 
     component.writeValue('Napoli');
     expect(fakeInput.value).toBe('Torino');
+  });
+
+  it('should toggle the input when the disabled attribute changes', () => {
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(input.disabled).toBe(false);
+
+    fixture.componentRef.setInput('disabled', true);
+    fixture.detectChanges();
+    expect(input.disabled).toBe(true);
+
+    fixture.componentRef.setInput('disabled', false);
+    fixture.detectChanges();
+    expect(input.disabled).toBe(false);
+  });
+
+  it('should follow the disabled state of the form control', () => {
+    const hostFixture = TestBed.createComponent(AutocompleteHostComponent);
+    hostFixture.detectChanges();
+
+    const input: HTMLInputElement = hostFixture.nativeElement.querySelector('input');
+    expect(input.disabled).toBe(true);
+
+    hostFixture.componentInstance.control.enable();
+    expect(input.disabled).toBe(false);
   });
 });
