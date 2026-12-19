@@ -28,9 +28,9 @@ import { ItButtonDirective } from '../../core/button/button.directive';
 })
 export class ItUploadDragDropComponent extends ItAbstractComponent implements AfterViewInit {
   /**
-   * The accepted file type to upload <br>
-   * Possible values: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types">MIME Types</a> separated by comma
-   * @example application/pdf,image/png
+   * The accepted file types to upload: MIME types, wildcards and file extensions separated by comma <br>
+   * Possible values: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types">MIME Types</a>, `image/*`, `.pdf`
+   * @example application/pdf,image/*,.docx
    * @default *
    */
   @Input() accept: string = '*';
@@ -123,7 +123,7 @@ export class ItUploadDragDropComponent extends ItAbstractComponent implements Af
    * @param file
    */
   public start(file: File): void {
-    if (this.accept !== '*' && !this.accept.includes(file.type)) {
+    if (!ItFileUtils.isFileAccepted(file, this.accept)) {
       return;
     }
 

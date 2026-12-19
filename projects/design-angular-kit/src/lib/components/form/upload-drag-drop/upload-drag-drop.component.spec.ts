@@ -18,4 +18,19 @@ describe('ItUploadDragDropComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should start the upload only of the files matching accept', () => {
+    const started: File[] = [];
+    component.fileStartUpload.subscribe(file => started.push(file));
+    fixture.componentRef.setInput('accept', 'image/*,.pdf');
+
+    const png = new File(['x'], 'foto.png', { type: 'image/png' });
+    const pdf = new File(['x'], 'relazione.pdf', { type: 'application/pdf' });
+    component.start(png);
+    component.start(pdf);
+    component.start(new File(['x'], 'note.txt', { type: 'text/plain' }));
+    component.start(new File(['x'], 'dati.xyz'));
+
+    expect(started).toEqual([png, pdf]);
+  });
 });
