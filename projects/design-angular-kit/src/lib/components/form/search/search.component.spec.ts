@@ -18,4 +18,11 @@ describe('SearchComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should render the label without surrounding whitespace', () => {
+    fixture.componentRef.setInput('label', 'Nome');
+    fixture.detectChanges();
+    const labelEl = (fixture.nativeElement as HTMLElement).querySelector('label');
+    expect(labelEl?.textContent).toBe('Nome');
+  });
 });
