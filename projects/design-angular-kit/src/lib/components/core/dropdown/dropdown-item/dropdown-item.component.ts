@@ -72,6 +72,24 @@ export class ItDropdownItemComponent extends ItLinkComponent implements OnInit {
   private elRef = inject(ElementRef);
   protected isHostElement = false;
 
+  constructor() {
+    super();
+
+    // The inner link of a disabled item has `pointer-events: none`, so the click is dispatched on the <li>.
+    // The capture phase is needed to stop it before it reaches the (click) listeners on the host element.
+    this._renderer.listen(
+      this._elementRef.nativeElement,
+      'click',
+      (event: Event) => {
+        if (this.disabled) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      },
+      { capture: true }
+    );
+  }
+
   get linkClass(): string {
     let linkClass = `list-item ${this.active ? 'active' : 'dropdown-item'}`;
     if (this.mode === 'nav') {
