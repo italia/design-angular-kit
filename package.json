@@ -12,7 +12,7 @@
     "start": "npm run compodoc-compile && concurrently \"npm run nunjucks-compile -- -w --path .\" \"ng serve\"",
     "build": "npm run nunjucks-compile -- --path . && npm run compodoc-compile && ng build --base-href design-angular-kit",
     "build:lib": "ng build design-angular-kit",
-    "postbuild:lib": "tsc -p projects/design-angular-kit/tsconfig.schematics.json && node postbuildSchematics.js",
+    "postbuild:lib": "tsc -p projects/design-angular-kit/tsconfig.schematics.json && node postbuildSchematics.js && node scripts/generate-skill.mjs",
     "watch:lib": "ng build --configuration development --watch design-angular-kit",
     "test": "ng test design-angular-kit --no-watch",
     "e2e": "npm run compodoc-compile && npm run nunjucks-compile -- --path . && ng e2e design-angular-kit-bundle",
@@ -25,6 +25,7 @@
     "version": "conventional-changelog -p angular -i CHANGELOG.md -s && node scripts/config-sync && node scripts/wait-confirm && git add .",
     "documentation-deploy-to-gh-pages": "gh-pages -d dist/design-angular-kit-bundle/browser -m 'chore: update documentation'",
     "compodoc-compile": "compodoc -p projects/design-angular-kit/tsconfig.lib.json -e json -d src/assets",
+    "skill:test": "node --test scripts/generate-skill.test.mjs",
     "nunjucks-compile": "nunjucks --options nunjucks.json src/app/**/*.tpl",
     "schematics:test": "NODE_OPTIONS=--no-experimental-strip-types ts-node --project projects/design-angular-kit/tsconfig.schematics.json node_modules/jasmine/bin/jasmine projects/design-angular-kit/schematics/**/*.spec.ts"
   },

@@ -25,6 +25,7 @@ jobs:
       - run: npm run build:lib
       - run: npm run test
       - run: npm run schematics:test
+      - run: npm run skill:test
       - uses: codecov/codecov-action@v2
 
   e2e:

@@ -49,6 +49,7 @@ To play with the library, the [Playground Angular Kit](https://github.com/italia
 ## Index
 
 - [How to use the kit](#come-usare-il-kit)
+- [AI coding tools](#ai-coding-tools)
 - [How-to-contribute](#come-contribuire-)
 - [How-to-contribute-with-code](#come-contribuire-con-il-codice)
 - [Useful links](#link-utili)
@@ -346,6 +347,16 @@ import { ItAlertComponent, ItPaginationComponent, ItBreadcrumbsModule } from 'de
   templateUrl: './product.component.html',
 })
 export class ProductComponent {}
+```
+
+## AI coding tools
+
+The npm package contains `design-angular-kit.skill.md`, a Markdown file with the public API of the installed version: selectors, inputs, outputs, documented methods, types and examples. It is generated at every release. The file is long: read the chapters of the components you need.
+
+Your AI coding tool can read it from `node_modules`. For example, add this line to the `AGENTS.md` or `CLAUDE.md` of your application:
+
+```markdown
+Before you use a component of design-angular-kit, search for its name in node_modules/design-angular-kit/design-angular-kit.skill.md and read its chapter
 ```
 
 ## How to contribute 💙
