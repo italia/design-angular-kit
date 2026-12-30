@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormField, FormRoot } from '@angular/forms/signals';
 import { TranslateModule } from '@ngx-translate/core';
+import { ItButtonDirective, ItInputComponent } from 'projects/design-angular-kit/src/public_api';
 
 import { SignalFormExampleComponent } from './signal-form-example.component';
 
@@ -15,7 +17,8 @@ describe('SignalFormExampleComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SignalFormExampleComponent, TranslateModule.forRoot()],
+      declarations: [SignalFormExampleComponent],
+      imports: [FormField, FormRoot, ItButtonDirective, ItInputComponent, TranslateModule.forRoot()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SignalFormExampleComponent);
