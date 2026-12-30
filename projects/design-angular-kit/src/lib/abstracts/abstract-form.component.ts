@@ -42,6 +42,8 @@ export abstract class ItAbstractFormComponent<T = any> extends ItAbstractCompone
    */
   protected control: FormControl<T>;
 
+  private isSettingDisabledState = false;
+
   constructor() {
     super();
     this.control = new FormControl();
@@ -101,7 +103,12 @@ export abstract class ItAbstractFormComponent<T = any> extends ItAbstractCompone
   onTouched = () => {};
 
   registerOnChange(fn: any): void {
-    this.control.valueChanges.subscribe(fn);
+    this.control.valueChanges.subscribe(value => {
+      // Enable and disable emit the current value for subscribers. Forwarding it as a CVA edit marks the outer control dirty.
+      if (!this.isSettingDisabledState) {
+        fn(value);
+      }
+    });
     this.onChange = fn;
   }
 
@@ -110,10 +117,17 @@ export abstract class ItAbstractFormComponent<T = any> extends ItAbstractCompone
   }
 
   setDisabledState(isDisabled: boolean): void {
-    if (isDisabled) {
-      return this.control.disable();
+    const wasSettingDisabledState = this.isSettingDisabledState;
+    this.isSettingDisabledState = true;
+    try {
+      if (isDisabled) {
+        this.control.disable();
+      } else {
+        this.control.enable();
+      }
+    } finally {
+      this.isSettingDisabledState = wasSettingDisabledState;
     }
-    this.control.enable();
   }
 
   writeValue(value: T): void {
