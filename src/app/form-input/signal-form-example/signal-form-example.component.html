@@ -1,0 +1,38 @@
+<h3>Interazione con Form Input dotato di validazione con Signal Forms</h3>
+<p>
+  Esempio base con i <a href="https://angular.dev/essentials/signal-forms" target="_blank" rel="noopener">Signal Forms</a> di Angular. Al
+  momento <code>it-input</code> li supporta solo con campi di testo: i tipi <code>number</code>, <code>email</code>, <code>tel</code> e
+  <code>url</code> non sono compatibili. Occorre inoltre impostare <code>validationMode</code> e fornire i messaggi di errore nello slot
+  <code>error</code>.
+</p>
+
+<div class="bd-example">
+  <form [formRoot]="userForm">
+    <div class="row">
+      <div class="col-6">
+        <it-input label="Nome" [formField]="userForm.name" [validationMode]="true">
+          <ng-container error>
+            @for (error of userForm.name().errors(); track error.kind) {
+              <div>{{ error.message }}</div>
+            }
+          </ng-container>
+        </it-input>
+      </div>
+      <div class="col-6">
+        <it-input label="CAP" [formField]="userForm.cap" [validationMode]="true">
+          <ng-container error>
+            @for (error of userForm.cap().errors(); track error.kind) {
+              <div>{{ error.message }}</div>
+            }
+          </ng-container>
+        </it-input>
+      </div>
+    </div>
+
+    <button itButton="primary" type="submit">Salva</button>
+
+    @if (savedValue(); as saved) {
+      <div>Salvato `{{ saved.name }} - {{ saved.cap }}`</div>
+    }
+  </form>
+</div>

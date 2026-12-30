@@ -184,3 +184,56 @@ test.describe('Form Input - validazione model driven', () => {
     await expect(example.getByText('Il campo è obbligatorio')).toBeVisible();
   });
 });
+
+test.describe('Form Input - validazione con Signal Forms', () => {
+  let example: Locator;
+  let name: Locator;
+  let cap: Locator;
+  let save: Locator;
+  let errors: string[];
+
+  test.beforeEach(async ({ page }) => {
+    errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => {
+      if (message.type() === 'error' && !message.text().startsWith('Failed to load resource')) {
+        errors.push(message.text());
+      }
+    });
+    await page.goto(URL);
+    example = page.locator('it-signal-form-example .bd-example');
+    name = example.getByRole('textbox', { name: 'Nome' });
+    cap = example.getByRole('textbox', { name: 'CAP' });
+    save = example.getByRole('button', { name: 'Salva' });
+  });
+
+  test.afterEach(() => {
+    expect(errors).toEqual([]);
+  });
+
+  test('dovrebbe mostrare gli errori al salvataggio del form vuoto', async () => {
+    await expect(example.locator('.is-invalid')).toHaveCount(0);
+
+    await save.click();
+    await expect(example.getByText('Il nome è obbligatorio')).toBeVisible();
+    await expect(example.getByText('Il CAP è obbligatorio')).toBeVisible();
+    await expect(example.getByText('Salvato')).toHaveCount(0);
+  });
+
+  test('dovrebbe validare i campi e salvare i dati validi', async () => {
+    await name.fill('Ma');
+    await name.blur();
+    await expect(example.getByText('Il nome deve avere almeno 3 caratteri')).toBeVisible();
+
+    await cap.fill('12');
+    await cap.blur();
+    await expect(example.getByText('Il CAP deve essere di 5 cifre')).toBeVisible();
+
+    await name.fill('Mario');
+    await cap.fill('00100');
+    await expect(example.locator('.is-invalid')).toHaveCount(0);
+
+    await save.click();
+    await expect(example.getByText('Salvato `Mario - 00100`')).toBeVisible();
+  });
+});
