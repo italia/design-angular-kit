@@ -1,0 +1,79 @@
+<div class="form-group">
+  <div
+    class="input-group"
+    [class.disabled]="isDisabled()"
+    [class.input-number]="type() === 'number'"
+    [class.input-number-currency]="currency()"
+    [class.input-number-percentage]="percentage()"
+    [class.input-number-adaptive]="adaptive()">
+    <span class="input-group-text" #prependText>
+      <ng-content select="[prependText]"></ng-content>
+    </span>
+    @if (label()) {
+      <label
+        [for]="id()"
+        [class.active]="isActiveLabel()"
+        [class.input-symbol-label]="percentage() || currency()"
+        [class.input-number-label]="type() === 'number'"
+        [class.empty-prepend-label]="!(percentage() || currency()) && !prependText.clientWidth">
+        {{ label() }}
+      </label>
+    }
+
+    @if (type() === 'number' && (currency() || percentage())) {
+      <span class="input-group-text fw-semibold">{{ symbol() }}</span>
+    }
+    <input
+      #native
+      [id]="id()"
+      [type]="type()"
+      [attr.name]="nativeName()"
+      [attr.step]="type() === 'number' ? step() : null"
+      [attr.min]="type() === 'number' ? minNumber() : type() === 'date' ? minDate() : null"
+      [attr.max]="type() === 'number' ? maxNumber() : type() === 'date' ? maxDate() : null"
+      [class.form-control]="!isPlaintext()"
+      [class.form-control-plaintext]="isPlaintext()"
+      [class.is-invalid]="showInvalid()"
+      [class.just-validate-success-field]="showValid()"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled()"
+      [readonly]="isReadonly()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.aria-describedby]="description() ? id() + '-description' : null"
+      (input)="onNativeInput($event)"
+      (blur)="markAsTouched()" />
+    @if (type() === 'number') {
+      <span class="input-group-text align-buttons flex-column">
+        <button type="button" class="input-number-add" [disabled]="isDisabled()" (click)="incrementNumber()">
+          <span class="visually-hidden">{{ 'it.form.increase-value' | translate }}</span>
+        </button>
+        <button type="button" class="input-number-sub" [disabled]="isDisabled()" (click)="incrementNumber(true)">
+          <span class="visually-hidden">{{ 'it.form.decrease-value' | translate }}</span>
+        </button>
+      </span>
+    }
+
+    <div class="input-group-append">
+      <ng-content select="[append]"></ng-content>
+
+      <div class="input-group-text">
+        <ng-content select="[appendText]"></ng-content>
+      </div>
+    </div>
+  </div>
+
+  @if (description()) {
+    <small [id]="id() + '-description'" class="form-text">{{ description() }}</small>
+  }
+
+  @if (showInvalid()) {
+    <div class="form-feedback just-validate-error-label" [id]="id() + '-error'">
+      <div #customError>
+        <ng-content select="[error]"></ng-content>
+      </div>
+      @if (!customError.hasChildNodes()) {
+        {{ errorMessage() }}
+      }
+    </div>
+  }
+</div>

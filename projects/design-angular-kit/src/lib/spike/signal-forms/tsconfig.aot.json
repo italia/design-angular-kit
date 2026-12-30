@@ -1,0 +1,13 @@
+{
+  "extends": "../../../../tsconfig.lib.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "../../..",
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "inlineSources": false
+  },
+  "files": ["testing/aot-hosts.ts"],
+  "exclude": []
+}
