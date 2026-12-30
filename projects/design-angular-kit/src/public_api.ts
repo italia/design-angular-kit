@@ -148,3 +148,4 @@ export * from './lib/utils/regex';
 
 // Validators
 export * from './lib/validators/it-validators';
+export * from './lib/validators/signals/it-validators';
