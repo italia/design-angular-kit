@@ -104,3 +104,16 @@
 
 <it-source-display html="{$ sanitize(mdvHtml) $}" typescript="{$ sanitize(mdvTs) $}">
 </it-source-display>
+
+{% set signalFormHtml %}
+  {% include "../signal-form-example/signal-form-example.component.html" %}
+{% endset %}
+
+{% set signalFormTs %}
+  {% include "../signal-form-example/signal-form-example.component.ts" %}
+{% endset %}
+
+<it-signal-form-example></it-signal-form-example>
+
+<it-source-display html="{$ sanitize(signalFormHtml) $}" typescript="{$ sanitize(signalFormTs) $}">
+</it-source-display>
