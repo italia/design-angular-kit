@@ -8,7 +8,7 @@ interface Limit {
   readonly reason: string;
 }
 
-/** Measured limits. The tests run with `it.fails`; SPIKE-FASE0.md explains each row. */
+/** Measured limits. The tests run with `it.fails`; docs/SPIKE-SIGNAL-FORM.md explains each row. */
 const LIMITS: readonly Limit[] = [
   {
     variant: 'attuale',
