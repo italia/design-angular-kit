@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.aot.json",
+  "files": ["testing/aot-forbidden.ts"]
+}

@@ -1,0 +1,71 @@
+<div class="form-check" [class.form-check-group]="group()" [class.form-check-inline]="inline()">
+  @if (toggle()) {
+    <div class="toggles">
+      <label [for]="id()">
+        <ng-container *ngTemplateOutlet="htmlLabel"></ng-container>
+        <input
+          #native
+          type="checkbox"
+          [id]="id()"
+          [attr.name]="nativeName()"
+          [disabled]="isDisabled()"
+          [attr.aria-describedby]="group() ? id() + '-help' : null"
+          (change)="onNativeChange($event)"
+          (blur)="markAsTouched()"
+          (click)="$event.stopPropagation()" />
+        <span class="lever"></span>
+      </label>
+    </div>
+  } @else {
+    <input
+      #native
+      type="checkbox"
+      [id]="id()"
+      [attr.name]="nativeName()"
+      [class.is-invalid]="showInvalid()"
+      [class.is-valid]="showValid()"
+      [class.semi-checked]="indeterminate()"
+      [disabled]="isDisabled()"
+      [attr.aria-describedby]="group() ? id() + '-help' : null"
+      (change)="onNativeChange($event)"
+      (blur)="markAsTouched()"
+      (click)="$event.stopPropagation()" />
+    <label class="form-check-label" [for]="id()">
+      <ng-container *ngTemplateOutlet="htmlLabel"></ng-container>
+    </label>
+  }
+
+  @if (group()) {
+    <small [id]="id() + '-help'" class="form-text">
+      <ng-content></ng-content>
+    </small>
+  }
+
+  @if (showInvalid() && group()) {
+    <ng-container *ngTemplateOutlet="feedback"></ng-container>
+  }
+</div>
+
+@if (showInvalid() && !group()) {
+  <ng-container *ngTemplateOutlet="feedback"></ng-container>
+}
+
+<ng-template #feedback>
+  <div class="form-feedback just-validate-error-label" [id]="id() + '-error'">
+    <div #customError>
+      <ng-content select="[error]"></ng-content>
+    </div>
+    @if (!customError.hasChildNodes()) {
+      {{ errorMessage() }}
+    }
+  </div>
+</ng-template>
+
+<ng-template #htmlLabel>
+  <div #customLabel>
+    <ng-content select="[label]"></ng-content>
+  </div>
+  @if (!customLabel.hasChildNodes()) {
+    {{ label() }}
+  }
+</ng-template>
