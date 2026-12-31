@@ -62,4 +62,40 @@ describe('ItAutocompleteComponent', () => {
     component.writeValue('Napoli');
     expect(fakeInput.value).toBe('Torino');
   });
+
+  describe('source', () => {
+    const search = async (query: string): Promise<string[]> => {
+      const element = fixture.nativeElement as HTMLElement;
+      const input = element.querySelector('input') as HTMLInputElement;
+      input.value = query;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise(resolve => setTimeout(resolve, 50));
+      return Array.from(element.querySelectorAll('li[role="option"]')).map(option => option.firstChild?.textContent?.trim() ?? '');
+    };
+
+    it('should filter the elements ignoring the case', async () => {
+      fixture.componentRef.setInput('source', ['Roma', 'Milano', 'Cremona']);
+      fixture.detectChanges();
+      expect(await search('rO')).toEqual(['Roma']);
+      expect(await search('m')).toEqual(['Roma', 'Milano', 'Cremona']);
+    });
+
+    it('should use the elements received after the creation', async () => {
+      fixture.componentRef.setInput('source', ['Roma']);
+      fixture.detectChanges();
+      expect(await search('r')).toEqual(['Roma']);
+
+      fixture.componentRef.setInput('source', ['Torino', 'Bari']);
+      fixture.detectChanges();
+      expect(await search('ri')).toEqual(['Torino', 'Bari']);
+    });
+
+    it('should use a function received after the creation', async () => {
+      fixture.componentRef.setInput('source', (query: string, populateResults: (results: string[]) => void) =>
+        populateResults([`${query}!`])
+      );
+      fixture.detectChanges();
+      expect(await search('ro')).toEqual(['ro!']);
+    });
+  });
 });
