@@ -2,6 +2,37 @@ import { Observable } from 'rxjs';
 
 export class ItFileUtils {
   /**
+   * Check if a file matches the value of an <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/accept">accept</a> attribute
+   * @param file the file
+   * @param accept MIME types (wildcards included, example 'image/*') and file extensions (example '.pdf') separated by comma
+   */
+  public static isFileAccepted(file: File, accept: string): boolean {
+    const specifiers = accept
+      .split(',')
+      .map(specifier => specifier.trim().toLowerCase())
+      .filter(Boolean);
+    if (!specifiers.length) {
+      return true;
+    }
+
+    const name = file.name.toLowerCase();
+    const type = file.type.toLowerCase();
+
+    return specifiers.some(specifier => {
+      if (specifier === '*' || specifier === '*/*') {
+        return true;
+      }
+      if (specifier.startsWith('.')) {
+        return name.endsWith(specifier);
+      }
+      if (specifier.endsWith('/*')) {
+        return type.startsWith(specifier.slice(0, -1));
+      }
+      return type === specifier;
+    });
+  }
+
+  /**
    * Return the file size string
    * @param file the file
    * @param decimals decimal to show
