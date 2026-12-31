@@ -77,4 +77,14 @@ describe('ItDropdownItemComponent', () => {
       expect(svgClasses).toContain('right');
     }
   });
+
+  it('should preserve dropdown-item class when active', () => {
+    component.active = true;
+    fixture.detectChanges();
+
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('a');
+
+    expect(link.classList.contains('dropdown-item')).toBe(true);
+    expect(link.classList.contains('active')).toBe(true);
+  });
 });

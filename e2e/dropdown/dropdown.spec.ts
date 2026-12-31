@@ -104,4 +104,24 @@ test.describe('Dropdown', () => {
     await expect(itemLink('Item 2').locator('svg.right use')).toHaveAttribute('href', /#it-link$/);
     await expect(itemLink('Item 3').locator('svg')).toHaveCount(0);
   });
+
+  test('dovrebbe includere gli item attivi nella navigazione da tastiera', async () => {
+    await toggle.focus();
+    await toggle.press('Enter');
+
+    await expect(menu).toBeVisible();
+
+    await toggle.press('ArrowDown');
+    await expect(itemLink('Item 1')).toBeFocused();
+
+    await itemLink('Item 1').press('ArrowDown');
+    await expect(itemLink('Item 3')).toBeFocused();
+
+    await itemLink('Item 3').press('ArrowUp');
+    await expect(itemLink('Item 1')).toBeFocused();
+
+    await itemLink('Item 1').press('Escape');
+    await expect(menu).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
 });

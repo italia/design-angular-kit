@@ -47,7 +47,7 @@ export class ItDropdownItemComponent extends ItLinkComponent implements OnInit {
   /**
    * Controls the CSS class applied to the inner link element of this dropdown item.
    *
-   * - `'button'` (default): the item is styled as a standard dropdown entry (`dropdown-item` or `active`).
+   * - `'button'` (default): the item is styled as a standard dropdown entry (`dropdown-item` with an optional `active` class).
    *
    * - `'link'`: same visual as `'button'`; no additional CSS class is added.
    *   Use when the parent `<it-dropdown>` is in link mode.
@@ -73,7 +73,7 @@ export class ItDropdownItemComponent extends ItLinkComponent implements OnInit {
   protected isHostElement = false;
 
   get linkClass(): string {
-    let linkClass = `list-item ${this.active ? 'active' : 'dropdown-item'}`;
+    let linkClass = `list-item dropdown-item${this.active ? ' active' : ''}`;
     if (this.mode === 'nav') {
       linkClass += ' nav-link';
     }
