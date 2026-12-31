@@ -132,8 +132,33 @@ describe('ItLanguageSwitcherComponent', () => {
       freshFixture.detectChanges();
 
       const el: HTMLElement = freshFixture.nativeElement;
-      const items = el.querySelectorAll('it-dropdown-item');
+      const items = el.querySelectorAll('li[itDropdownItem]');
       expect(items.length).toBe(2);
+    });
+
+    it('should have focusable items that change language only when activated', () => {
+      const translateService = TestBed.inject(TranslateService);
+      translateService.addLangs(['it', 'en']);
+      translateService.use('it');
+
+      const freshFixture = TestBed.createComponent(ItLanguageSwitcherComponent);
+      document.body.appendChild(freshFixture.nativeElement);
+      freshFixture.detectChanges();
+
+      const el: HTMLElement = freshFixture.nativeElement;
+      const link = el.querySelectorAll<HTMLAnchorElement>('.link-list a')[1];
+
+      link.focus();
+      expect(document.activeElement).toBe(link);
+
+      link.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+      expect(translateService.getCurrentLang()).toBe('it');
+
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+      link.dispatchEvent(click);
+      expect(translateService.getCurrentLang()).toBe('en');
+      // The link must not navigate
+      expect(click.defaultPrevented).toBe(true);
     });
   });
 });
