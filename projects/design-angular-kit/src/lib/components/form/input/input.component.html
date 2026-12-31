@@ -15,9 +15,9 @@
         [class.active]="isActiveLabel"
         [class.input-symbol-label]="percentage || currency"
         [class.input-number-label]="type === 'number'"
-        [class.empty-prepend-label]="!(percentage || currency) && !prependText.clientWidth">
-        {{ label }}
-      </label>
+        [class.empty-prepend-label]="!(percentage || currency) && !prependText.clientWidth"
+        >{{ label }}</label
+      >
     }
 
     @if (type === 'number') {
