@@ -1,8 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
 import { ItDropdownItemComponent } from './dropdown-item.component';
 import { tb_base } from '../../../../../test';
+
+@Component({
+  template: `
+    <li itDropdownItem [disabled]="disabled()" (click)="onClick()" (keydown.enter)="onClick()">Host attribute</li>
+    <it-dropdown-item [disabled]="disabled()" (click)="onClick()" (keydown.enter)="onClick()">Element</it-dropdown-item>
+  `,
+  imports: [ItDropdownItemComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+class DropdownItemHostComponent {
+  readonly disabled = signal(false);
+  readonly onClick = vi.fn();
+}
 
 describe('ItDropdownItemComponent', () => {
   let component: ItDropdownItemComponent;
@@ -76,5 +89,30 @@ describe('ItDropdownItemComponent', () => {
       const svgClasses = svg.getAttribute('class') || '';
       expect(svgClasses).toContain('right');
     }
+  });
+
+  describe('click on the item', () => {
+    let hostFixture: ComponentFixture<DropdownItemHostComponent>;
+
+    beforeEach(() => {
+      hostFixture = TestBed.createComponent(DropdownItemHostComponent);
+      hostFixture.detectChanges();
+    });
+
+    // Disabled links have `pointer-events: none`, so the browser dispatches the click on the <li>
+    const click = () => hostFixture.nativeElement.querySelectorAll('a, li').forEach((el: HTMLElement) => el.click());
+
+    it('should reach the listeners when enabled', () => {
+      click();
+      expect(hostFixture.componentInstance.onClick).toHaveBeenCalledTimes(4);
+    });
+
+    it('should not reach the listeners when disabled', () => {
+      hostFixture.componentInstance.disabled.set(true);
+      hostFixture.detectChanges();
+
+      click();
+      expect(hostFixture.componentInstance.onClick).not.toHaveBeenCalled();
+    });
   });
 });
