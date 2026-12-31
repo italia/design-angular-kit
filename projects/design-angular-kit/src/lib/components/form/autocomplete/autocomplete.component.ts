@@ -115,6 +115,11 @@ export class ItAutocompleteComponent extends ItAbstractFormComponent<string | nu
     }
   }
 
+  override setDisabledState(isDisabled: boolean): void {
+    super.setDisabledState(isDisabled);
+    this._updateInputDisabled();
+  }
+
   clear() {
     (this._inputEl as HTMLInputElement).value = '';
   }
@@ -144,6 +149,16 @@ export class ItAutocompleteComponent extends ItAbstractFormComponent<string | nu
     } else if (this.isInvalid == true) {
       this._inputEl?.classList.add('is-invalid');
       this._inputEl?.classList.remove('just-validate-success-field');
+    }
+  }
+
+  /**
+   * The input is rendered by bootstrap-italia, which doesn't handle the disabled state
+   */
+  private _updateInputDisabled() {
+    const input = this.selectAutocompleteEl?.nativeElement.querySelector('input');
+    if (input) {
+      input.disabled = this.control.disabled;
     }
   }
 
@@ -188,6 +203,7 @@ export class ItAutocompleteComponent extends ItAbstractFormComponent<string | nu
           this.selected.emit(selectedElement);
         },
       });
+      this._updateInputDisabled();
       this._findInput();
     }
   }
