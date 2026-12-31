@@ -76,3 +76,5 @@ export interface SearchItem<T = any> {
    */
   additionalData?: T;
 }
+
+export type AutocompleteSourceFunction = (query: string, populateResults: (results: string[]) => void) => void;
