@@ -41,10 +41,10 @@
         [attr.aria-describedby]="description ? id + '-description' : null"
         (blur)="markAsTouched()" />
       <span class="input-group-text align-buttons flex-column">
-        <button type="button" class="input-number-add" [disabled]="!control.enabled" (click)="incrementNumber()">
+        <button type="button" class="input-number-add" [disabled]="!control.enabled || isReadonly" (click)="incrementNumber()">
           <span class="visually-hidden">{{ 'it.form.increase-value' | translate }}</span>
         </button>
-        <button type="button" class="input-number-sub" [disabled]="!control.enabled" (click)="incrementNumber(true)">
+        <button type="button" class="input-number-sub" [disabled]="!control.enabled || isReadonly" (click)="incrementNumber(true)">
           <span class="visually-hidden">{{ 'it.form.decrease-value' | translate }}</span>
         </button>
       </span>

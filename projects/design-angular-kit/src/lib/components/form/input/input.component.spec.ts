@@ -65,6 +65,32 @@ describe('ItInputComponent', () => {
     fixture.detectChanges();
     expect(inputEl?.getAttribute('aria-describedby')).toBe(`${component.id}-description`);
   });
+
+  describe('number input buttons', () => {
+    const buttons = () => Array.from(fixture.nativeElement.querySelectorAll('.align-buttons button')) as HTMLButtonElement[];
+
+    beforeEach(() => {
+      fixture.componentRef.setInput('type', 'number');
+      component.writeValue(5);
+    });
+
+    it('should change the value when the input is editable', () => {
+      fixture.detectChanges();
+      expect(buttons().map(button => button.disabled)).toEqual([false, false]);
+
+      buttons()[0].click();
+      expect((component as any).control.value).toBe(6);
+    });
+
+    it.each([true, 'plaintext'])('should not change the value when readonly is %s', readonly => {
+      fixture.componentRef.setInput('readonly', readonly);
+      fixture.detectChanges();
+      expect(buttons().map(button => button.disabled)).toEqual([true, true]);
+
+      buttons().forEach(button => button.click());
+      expect((component as any).control.value).toBe(5);
+    });
+  });
 });
 
 describe('ItInputComponent — onBlur validation (#588)', () => {
