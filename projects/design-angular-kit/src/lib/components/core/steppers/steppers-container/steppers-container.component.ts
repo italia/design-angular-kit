@@ -32,7 +32,7 @@ export class ItSteppersContainerComponent implements AfterViewInit, OnDestroy {
   private readonly _changeDetectorRef = inject(ChangeDetectorRef);
 
   /**
-   * The confirmed label if different from default
+   * The confirm button label if different from default
    * @default null
    */
   @Input() confirmedLabel: string | null = null;
