@@ -33,6 +33,9 @@ npm run test
 # Run schematics tests separately (these still use Jasmine + ts-node)
 npm run schematics:test
 
+# Test the generator of dist/design-angular-kit/design-angular-kit.skill.md (build:lib writes the file: run it first)
+npm run skill:test
+
 # Run e2e tests (Playwright via `ng e2e`; starts the docs app). First time: npx playwright install chromium
 npm run e2e
 
